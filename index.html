@@ -54,13 +54,13 @@ async function refreshUser(){if(!db)return;const {data}=await db.auth.getUser();
 async function loadProducts(){
  const list=$("productList");list.innerHTML='<div class="empty">جارٍ تحميل الإعلانات...</div>';
  if(!db){list.innerHTML='<div class="empty">تعذر تشغيل الاتصال بقاعدة البيانات. تحقق من إعدادات Supabase.</div>';return;}
- let q=db.from("listings").select("id,title,description,price,city,category,status,created_at,listing_images(image_url)").eq("status","active").order("created_at",{ascending:false}).limit(60);
- if(activeCategory)q=q.eq("category",activeCategory);
+ let q=db.from("listings").select("id,title,description,price,city,category_id,status,created_at,categories!inner(name),listing_images(image_url)").eq("status","approved").order("created_at",{ascending:false}).limit(60);
+ if(activeCategory)q=q.eq("categories.name",activeCategory);
  if(searchTerm)q=q.or("title.ilike.%"+searchTerm.replace(/[,()]/g," ")+"%,description.ilike.%"+searchTerm.replace(/[,()]/g," ")+"%");
  const {data,error}=await q;
  if(error){list.innerHTML='<div class="empty">لم نتمكن من تحميل الإعلانات. شغّل إعداد قاعدة البيانات من ملف supabase/schema.sql ثم أعد المحاولة.</div>';console.error(error);return;}
  if(!data?.length){list.innerHTML='<div class="empty">لا توجد إعلانات مطابقة حالياً. كن أول من يضيف إعلاناً!</div>';return;}
- list.innerHTML=data.map(p=>{const img=p.listing_images?.[0]?.image_url;return '<article class="product"><img loading="lazy" src="'+safe(img||"https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=900&q=70")+'" alt="'+safe(p.title)+'" onerror="this.src=\'https://placehold.co/800x500/252525/d8b45d?text=WASM+MARKET\'"><div class="product-info"><h3>'+safe(p.title)+'</h3><div class="price">'+Number(p.price).toLocaleString("ar-SA")+' ر.س</div><div class="meta"><span>📍 '+safe(p.city)+'</span><span>'+safe(p.category)+'</span></div><p class="muted" style="font-size:13px;line-height:1.7">'+safe(p.description||"")+'</p></div></article>';}).join("");
+ list.innerHTML=data.map(p=>{const img=p.listing_images?.[0]?.image_url;return '<article class="product"><img loading="lazy" src="'+safe(img||"https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=900&q=70")+'" alt="'+safe(p.title)+'" onerror="this.src=\'https://placehold.co/800x500/252525/d8b45d?text=WASM+MARKET\'"><div class="product-info"><h3>'+safe(p.title)+'</h3><div class="price">'+Number(p.price).toLocaleString("ar-SA")+' ر.س</div><div class="meta"><span>📍 '+safe(p.city)+'</span><span>'+safe(p.categories?.name || "")+'</span></div><p class="muted" style="font-size:13px;line-height:1.7">'+safe(p.description||"")+'</p></div></article>';}).join("");
 }
 $("loginBtn").addEventListener("click",async()=>{if(currentUser){if(confirm("هل تريد تسجيل الخروج؟")){await db.auth.signOut();await refreshUser();}return;}signupMode=false;renderAuthMode();showModal("authModal")});
 function renderAuthMode(){$("authTitle").textContent=signupMode?"إنشاء حساب جديد":"تسجيل الدخول";$("authSubmit").textContent=signupMode?"إنشاء الحساب":"دخول";$("toggleAuth").textContent=signupMode?"لديك حساب؟ تسجيل الدخول":"إنشاء حساب جديد";$("nameField").classList.toggle("hidden",!signupMode);$("authPassword").autocomplete=signupMode?"new-password":"current-password";setStatus("authStatus","");}
@@ -73,7 +73,8 @@ $("adForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentUs
 const payload={user_id:currentUser.id,title:$("adTitle").value.trim(),category:$("adCategory").value,price:Number($("adPrice").value),city:$("adCity").value.trim(),description:$("adDescription").value.trim(),status:"active"};
 const {data,error}=await db.from("listings").insert(payload).select("id").single();if(error){setStatus("adStatus",error.message,true);return;}
 const image=$("adImage").value.trim();if(image){const {error:imageError}=await db.from("listing_images").insert({listing_id:data.id,image_url:image});if(imageError)console.error(imageError);}
-$("adForm").reset();closeModals();activeCategory="";searchTerm="";$("searchInput").value="";document.querySelectorAll(".category").forEach(c=>c.classList.remove("active"));await loadProducts();});
+setStatus("adStatus","تم إرسال إعلانك للمراجعة بنجاح. سيظهر بعد موافقة الإدارة.");
+$("adForm").reset();setTimeout(closeModals,1800);activeCategory="";searchTerm="";$("searchInput").value="";document.querySelectorAll(".category").forEach(c=>c.classList.remove("active"));await loadProducts();});
 $("searchBtn").addEventListener("click",()=>{searchTerm=$("searchInput").value.trim();loadProducts()});
 $("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter"){$("searchBtn").click()}});
 document.querySelectorAll(".category").forEach(c=>c.addEventListener("click",()=>{activeCategory=activeCategory===c.dataset.category?"":c.dataset.category;document.querySelectorAll(".category").forEach(x=>x.classList.toggle("active",x.dataset.category===activeCategory));loadProducts()}));

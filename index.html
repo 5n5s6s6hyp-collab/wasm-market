@@ -43,7 +43,7 @@ const db = window.supabase?.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
 let currentUser = null, activeCategory = "", searchTerm = "", signupMode = false;
 const $ = id => document.getElementById(id);
 const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fallbackImage = "https://images.unsplash.com/photo-149337910atcher?auto=format&fit=crop&w=900&q=70";
+const fallbackImage = "https://placehold.co/800x500/252525/d8b45d?text=WASM+MARKET";
 function setStatus(id,msg,error=false){$(id).textContent=msg;$(id).classList.toggle("error",error)}
 function showModal(id){$(id).classList.add("show")}
 function closeModals() { document.querySelectorAll(".modal").forEach(m=>m.classList.remove("show")); }

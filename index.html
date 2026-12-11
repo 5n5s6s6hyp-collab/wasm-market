@@ -24,7 +24,7 @@ footer{background:#080808;border-top:1px solid #8e7135;text-align:center;padding
 <header><div class="wrap head">
 <a href="#" class="logo" style="text-decoration:none">وَسْم <small>WASM MARKET</small></a>
 <nav><a href="#">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">الإعلانات</a><a href="#contact">تواصل معنا</a></nav>
-<div class="head-actions"><button class="btn secondary small" id="loginBtn">دخول / حساب جديد</button><button class="btn small" id="addBtn">+ أضف إعلاناً</button></div>
+<div class="head-actions"><button class="btn secondary small" id="loginBtn">دخول / حساب جديد</button><button class="btn small" id="addBtn">+ أضف إعلاناً</button><button class="btn ghost small hidden" id="adminBtn">الإدارة</button></div>
 </div></header>
 <section class="hero"><div class="wrap"><h1>سوقك يبدأ من <span>وَسْم</span></h1><p>منصة سعودية تجمع البائع والمشتري في مكان واحد<br>تصفّح، ابحث، وأعلن عن منتجاتك بسهولة.</p>
 <div class="search"><input id="searchInput" placeholder="ابحث عن سيارة، عقار، جهاز أو منتج..."><button id="searchBtn">بحث</button></div></div></section>
@@ -49,7 +49,7 @@ function showModal(id){$(id).classList.add("show")}
 function closeModals() { document.querySelectorAll(".modal").forEach(m=>m.classList.remove("show")); }
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",closeModals));
 document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeModals()}));
-function updateAuthUI(){ $("loginBtn").textContent=currentUser ? "حسابي / خروج" : "دخول / حساب جديد"; }
+function updateAuthUI(){ $("loginBtn").textContent=currentUser ? "حسابي / خروج" : "دخول / حساب جديد"; $("adminBtn").classList.toggle("hidden",currentUser?.app_metadata?.role!=="admin"); }
 async function refreshUser(){if(!db)return;const {data}=await db.auth.getUser();currentUser=data?.user||null;updateAuthUI();}
 async function loadProducts(){
  const list=$("productList");list.innerHTML='<div class="empty">جارٍ تحميل الإعلانات...</div>';
@@ -82,4 +82,26 @@ $("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter"){$("searchBtn
 document.querySelectorAll(".category").forEach(c=>c.addEventListener("click",()=>{activeCategory=activeCategory===c.dataset.category?"":c.dataset.category;document.querySelectorAll(".category").forEach(x=>x.classList.toggle("active",x.dataset.category===activeCategory));loadProducts()}));
 $("clearFilter").addEventListener("click",()=>{activeCategory="";searchTerm="";$("searchInput").value="";document.querySelectorAll(".category").forEach(c=>c.classList.remove("active"));loadProducts()});
 (async()=>{if(!db){$("connectionState").textContent="تعذر تحميل مكتبة الاتصال.";return;}await refreshUser();$("connectionState").textContent="خدمة المتجر متصلة بـ Supabase";db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;updateAuthUI()});await loadProducts();})();
-</script></body></html>
+</script>
+<div class="modal" id="adminModal"><div class="dialog"><h2>إدارة الإعلانات</h2><p class="muted">الإعلانات بانتظار المراجعة</p><div id="adminList"><div class="empty">جارٍ التحميل...</div></div><div class="dialog-actions"><button class="btn ghost" type="button" data-close>إغلاق</button></div></div></div>
+<script>
+const adminButton=document.getElementById("adminBtn");
+function showAdmin(){document.getElementById("adminModal").classList.add("show");loadAdminQueue();}
+if(adminButton)adminButton.addEventListener("click",showAdmin);
+async function loadAdminQueue(){
+ const box=document.getElementById("adminList");
+ if(!db||currentUser?.app_metadata?.role!=="admin"){box.textContent="ليس لديك صلاحية الإدارة.";return;}
+ box.innerHTML='<div class="empty">جارٍ التحميل...</div>';
+ const {data,error}=await db.from("listings").select("id,title,description,price,city,categories(name)").eq("status","pending").order("created_at").limit(100);
+ if(error){box.textContent="تعذر التحميل. تحقق من سياسات قاعدة البيانات.";return;}
+ if(!data?.length){box.textContent="لا توجد إعلانات معلّقة.";return;}
+ box.innerHTML=data.map(p=>'<article class="admin-row"><b>'+safe(p.title)+'</b><p>'+safe(p.description||"")+'</p><p>'+safe(p.city)+' · '+safe(p.categories?.name||"")+' · '+Number(p.price).toLocaleString("ar-SA")+' ر.س</p><button class="btn small" data-review="approved" data-id="'+safe(p.id)+'">موافقة</button> <button class="btn ghost small" data-review="rejected" data-id="'+safe(p.id)+'">رفض</button></article>').join("");
+}
+document.getElementById("adminList").addEventListener("click",async e=>{
+ const b=e.target.closest("[data-review]");if(!b||currentUser?.app_metadata?.role!=="admin")return;
+ b.disabled=true;const {error}=await db.from("listings").update({status:b.dataset.review}).eq("id",b.dataset.id);
+ if(error){alert("تعذر تحديث الإعلان: "+error.message);b.disabled=false;return;}
+ await loadAdminQueue();await loadProducts();
+});
+</script>
+</body></html>

@@ -1,119 +1,82 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>وَسْم | WASM MARKET</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010"><title>وَسْم | WASM MARKET</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101010;color:#fff;font-family:Arial,sans-serif}
-header{background:#080808;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #b89443}
-.logo{font-size:29px;font-weight:bold;color:#d8b45d}
-.logo small{display:block;font-size:11px;letter-spacing:3px;text-align:center}
-nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
-.hero{text-align:center;padding:75px 20px 65px;background:linear-gradient(135deg,#171717,#292216)}
-.hero h1{font-size:38px;margin:0 0 15px}
-.hero h1 span{color:#d8b45d}
-.hero p{color:#bbb;line-height:1.8}
-.search{max-width:550px;margin:25px auto;display:flex;background:white;border-radius:9px;overflow:hidden}
-.search input{flex:1;padding:16px;border:0;outline:none;font-size:15px;min-width:0}
-button{background:#c5a04c;color:#111;border:0;padding:14px 22px;font-weight:bold;cursor:pointer}
-.container{padding:35px 6%}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
-.section-title h2{font-size:23px}
-.section-title span{color:#d8b45d}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
-.category{background:#202020;border:1px solid #39332a;padding:23px 10px;text-align:center;border-radius:10px;color:#e2c477}
-.category b{display:block;color:white;margin-top:10px}
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.product{background:#202020;border:1px solid #383838;border-radius:12px;overflow:hidden}
-.product img{width:100%;height:175px;object-fit:cover;background:#333}
-.product-info{padding:15px}
-.product-info h3{margin:5px 0 12px;font-size:17px}
-.price{color:#dfbb64;font-size:19px;font-weight:bold}
-.location{color:#aaa;font-size:12px;margin-top:12px}
-.empty{color:#aaa;text-align:center;padding:30px;grid-column:1/-1}
-footer{margin-top:50px;background:#080808;text-align:center;padding:30px;color:#aaa;border-top:1px solid #a98b4a}
-footer strong{color:#d8b45d}
-@media(max-width:650px){
-header{flex-wrap:wrap;gap:15px}
-nav{width:100%;display:flex;justify-content:center;flex-wrap:wrap}
-nav a{margin:5px;font-size:13px}
-.hero h1{font-size:29px}
-.categories{grid-template-columns:repeat(2,1fr)}
-.products{grid-template-columns:repeat(2,1fr);gap:10px}
-.product img{height:125px}
-.product-info{padding:10px}
-.product-info h3{font-size:14px}
-.price{font-size:16px}
-}
+:root{--bg:#101010;--panel:#1b1b1b;--panel2:#222;--gold:#d8b45d;--gold2:#f0d58c;--muted:#aaa;--line:#37332a;--danger:#f08080}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,Tahoma,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,92%);margin:auto}
+header{background:#080808;border-bottom:1px solid #8e7135;position:sticky;top:0;z-index:5}.head{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.logo{font-size:27px;font-weight:800;color:var(--gold)}.logo small{display:block;font-size:10px;letter-spacing:3px;text-align:center;color:#ddd}
+nav{display:flex;gap:22px;align-items:center}nav a{color:#eee;text-decoration:none;font-size:14px}nav a:hover{color:var(--gold)}.head-actions{display:flex;gap:9px;align-items:center}
+.btn{border:1px solid var(--gold);background:var(--gold);color:#111;padding:11px 16px;border-radius:9px;font-weight:700}.btn:hover{background:var(--gold2)}.btn.secondary{background:transparent;color:var(--gold)}.btn.ghost{background:#252525;border-color:#444;color:#fff}.btn.small{padding:8px 11px;font-size:13px}
+.hero{background:radial-gradient(ellipse at top,#382e1c 0,#1c1a16 45%,#121212 100%);text-align:center;padding:72px 18px 58px}.hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 13px}.hero h1 span,.gold{color:var(--gold)}.hero p{color:#c4c4c4;line-height:1.9;margin:0}
+.search{max-width:680px;margin:27px auto 0;display:flex;background:#fff;border-radius:10px;overflow:hidden}.search input{flex:1;min-width:0;border:0;padding:16px;color:#222;outline:0}.search button{border:0;background:var(--gold);padding:0 24px;font-weight:800}
+main{padding:38px 0 70px}.section{margin:0 0 48px}.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px}.section-title h2{font-size:23px;margin:0}.muted{color:var(--muted)}.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.category{border:1px solid var(--line);background:linear-gradient(145deg,#242424,#191919);padding:19px 10px;border-radius:12px;text-align:center;color:var(--gold2);cursor:pointer;transition:.2s}.category:hover,.category.active{border-color:var(--gold);transform:translateY(-2px);background:#2c261a}.category b{display:block;color:white;margin-top:9px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.product{background:var(--panel);border:1px solid #353535;border-radius:13px;overflow:hidden}.product img{display:block;width:100%;height:190px;object-fit:cover;background:#303030}.product-info{padding:15px}.product-info h3{font-size:17px;margin:0 0 9px}.price{font-size:20px;font-weight:800;color:var(--gold)}.meta{font-size:12px;color:var(--muted);margin-top:10px;display:flex;justify-content:space-between;gap:8px}.empty{grid-column:1/-1;padding:32px;text-align:center;border:1px dashed #51472f;border-radius:12px;color:#bbb}
+footer{background:#080808;border-top:1px solid #8e7135;text-align:center;padding:30px;color:#aaa}footer strong{color:var(--gold)}
+.modal{position:fixed;inset:0;background:#000b;z-index:10;display:none;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.dialog{width:min(520px,100%);max-height:90vh;overflow:auto;background:#1c1c1c;border:1px solid #51472f;border-radius:15px;padding:22px}.dialog h2{margin:0 0 18px}.field{margin:0 0 13px}.field label{display:block;font-size:13px;color:#ddd;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #444;background:#101010;color:white;border-radius:8px;outline-color:var(--gold)}.field textarea{min-height:85px;resize:vertical}.dialog-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.status{min-height:22px;color:var(--gold);font-size:13px;margin-top:10px}.status.error{color:var(--danger)}.hidden{display:none!important}
+@media(max-width:760px){.head{padding:12px 0;flex-wrap:wrap}.head nav{order:3;width:100%;justify-content:center;gap:14px}.head nav a{font-size:13px}.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product img{height:130px}.product-info{padding:11px}.product-info h3{font-size:14px}.price{font-size:17px}.meta{flex-direction:column}.hero{padding:54px 15px}.head-actions .btn{padding:9px 11px;font-size:12px}}
+@media(max-width:390px){.products{grid-template-columns:1fr}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-
-<header>
-<div class="logo">وَسْم <small>WASM MARKET</small></div>
-<nav>
-<a href="#">الرئيسية</a>
-<a href="#categories">الأقسام</a>
-<a href="#products">الإعلانات</a>
-<a href="#contact">تواصل معنا</a>
-</nav>
-</header>
-
-<section class="hero">
-<h1>مرحباً بك في <span>وَسْم</span></h1>
-<p>سوقك الإلكتروني للبيع والشراء بكل سهولة وأمان</p>
-<div class="search">
-<input id="searchInput" placeholder="ابحث عن سلعة أو منتج...">
-<button onclick="searchProducts()">بحث</button>
-</div>
-<button onclick="addAd()">+ أضف إعلانك الآن</button>
-</section>
-
-<main class="container">
-<section id="categories">
-<div class="section-title">
-<h2>تصفح <span>الأقسام</span></h2>
-</div>
-<div class="categories">
-<div class="category">🚗<b>السيارات</b></div>
-<div class="category">🏠<b>العقارات</b></div>
-<div class="category">📱<b>الأجهزة</b></div>
-<div class="category">🛋️<b>الأثاث</b></div>
-<div class="category">🐪<b>المواشي</b></div>
-<div class="category">💻<b>الإلكترونيات</b></div>
-<div class="category">🛠️<b>الخدمات</b></div>
-<div class="category">📦<b>متنوعات</b></div>
-</div>
-</section>
-
-<section id="products" style="margin-top:50px">
-<div class="section-title">
-<h2>أحدث <span>الإعلانات</span></h2>
-</div>
-<div class="products" id="productList">
-<div class="empty">أهلاً بك في وَسْم.. قريباً ستظهر الإعلانات هنا.</div>
-</div>
-</section>
+<header><div class="wrap head">
+<a href="#" class="logo" style="text-decoration:none">وَسْم <small>WASM MARKET</small></a>
+<nav><a href="#">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">الإعلانات</a><a href="#contact">تواصل معنا</a></nav>
+<div class="head-actions"><button class="btn secondary small" id="loginBtn">دخول / حساب جديد</button><button class="btn small" id="addBtn">+ أضف إعلاناً</button></div>
+</div></header>
+<section class="hero"><div class="wrap"><h1>سوقك يبدأ من <span>وَسْم</span></h1><p>منصة سعودية تجمع البائع والمشتري في مكان واحد<br>تصفّح، ابحث، وأعلن عن منتجاتك بسهولة.</p>
+<div class="search"><input id="searchInput" placeholder="ابحث عن سيارة، عقار، جهاز أو منتج..."><button id="searchBtn">بحث</button></div></div></section>
+<main class="wrap">
+<section class="section" id="categories"><div class="section-title"><h2>تصفح <span class="gold">الأقسام</span></h2><span class="muted" id="categoryHint">اختر القسم المناسب</span></div><div class="categories" id="categoryList">
+<div class="category" data-category="السيارات">🚗<b>السيارات</b></div><div class="category" data-category="العقارات">🏠<b>العقارات</b></div><div class="category" data-category="الأجهزة">📱<b>الأجهزة</b></div><div class="category" data-category="الأثاث">🛋️<b>الأثاث</b></div><div class="category" data-category="المواشي">🐪<b>المواشي</b></div><div class="category" data-category="الإلكترونيات">💻<b>الإلكترونيات</b></div><div class="category" data-category="الخدمات">🛠️<b>الخدمات</b></div><div class="category" data-category="متنوعات">📦<b>متنوعات</b></div></div></section>
+<section class="section" id="products"><div class="section-title"><h2>أحدث <span class="gold">الإعلانات</span></h2><button class="btn ghost small" id="clearFilter">عرض الكل</button></div><div class="products" id="productList"><div class="empty">جارٍ تحميل الإعلانات...</div></div></section>
 </main>
-
-<footer id="contact">
-<strong>وَسْم | WASM MARKET</strong>
-<p>منصتك للبيع والشراء</p>
-<p>© جميع الحقوق محفوظة 2026</p>
-</footer>
-
+<footer id="contact"><strong>وَسْم | WASM MARKET</strong><p>منصتك للبيع والشراء</p><p>© 2026 جميع الحقوق محفوظة</p><p id="connectionState" class="muted">جاري الاتصال بالخدمة...</p></footer>
+<div class="modal" id="authModal"><div class="dialog"><h2 id="authTitle">تسجيل الدخول</h2><form id="authForm"><div class="field"><label>البريد الإلكتروني</label><input id="authEmail" type="email" required autocomplete="email"></div><div class="field"><label>كلمة المرور</label><input id="authPassword" type="password" required minlength="6" autocomplete="current-password"></div><div class="field hidden" id="nameField"><label>الاسم</label><input id="authName" autocomplete="name"></div><div class="dialog-actions"><button class="btn" type="submit" id="authSubmit">دخول</button><button class="btn secondary" type="button" id="toggleAuth">إنشاء حساب جديد</button><button class="btn ghost" type="button" data-close>إغلاق</button></div><div class="status" id="authStatus"></div></form></div></div>
+<div class="modal" id="adModal"><div class="dialog"><h2>إضافة إعلان جديد</h2><form id="adForm"><div class="field"><label>عنوان الإعلان</label><input id="adTitle" required maxlength="100"></div><div class="field"><label>القسم</label><select id="adCategory" required><option value="">اختر القسم</option><option>السيارات</option><option>العقارات</option><option>الأجهزة</option><option>الأثاث</option><option>المواشي</option><option>الإلكترونيات</option><option>الخدمات</option><option>متنوعات</option></select></div><div class="field"><label>السعر بالريال السعودي</label><input id="adPrice" type="number" min="0" step="0.01" required></div><div class="field"><label>المدينة</label><input id="adCity" maxlength="80" placeholder="مثال: جدة" required></div><div class="field"><label>رابط صورة الإعلان (اختياري)</label><input id="adImage" type="url" placeholder="https://..."></div><div class="field"><label>وصف الإعلان</label><textarea id="adDescription" maxlength="1500"></textarea></div><div class="dialog-actions"><button class="btn" type="submit">نشر الإعلان</button><button class="btn ghost" type="button" data-close>إلغاء</button></div><div class="status" id="adStatus"></div></form></div></div>
 <script>
-function addAd(){
-alert("سيتم تفعيل إضافة الإعلانات والحسابات بعد ربط قاعدة البيانات.");
+const SUPABASE_URL = "https://ftzdvthvfuiuzumitfcl.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_M-Vh4vgVccg9Ah68nSYZ8w_X_wDoOpE";
+const db = window.supabase?.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let currentUser = null, activeCategory = "", searchTerm = "", signupMode = false;
+const $ = id => document.getElementById(id);
+const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fallbackImage = "https://images.unsplash.com/photo-149337910atcher?auto=format&fit=crop&w=900&q=70";
+function setStatus(id,msg,error=false){$(id).textContent=msg;$(id).classList.toggle("error",error)}
+function showModal(id){$(id).classList.add("show")}
+function closeModals() { document.querySelectorAll(".modal").forEach(m=>m.classList.remove("show")); }
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",closeModals));
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeModals()}));
+function updateAuthUI(){ $("loginBtn").textContent=currentUser ? "حسابي / خروج" : "دخول / حساب جديد"; }
+async function refreshUser(){if(!db)return;const {data}=await db.auth.getUser();currentUser=data?.user||null;updateAuthUI();}
+async function loadProducts(){
+ const list=$("productList");list.innerHTML='<div class="empty">جارٍ تحميل الإعلانات...</div>';
+ if(!db){list.innerHTML='<div class="empty">تعذر تشغيل الاتصال بقاعدة البيانات. تحقق من إعدادات Supabase.</div>';return;}
+ let q=db.from("listings").select("id,title,description,price,city,category,status,created_at,listing_images(image_url)").eq("status","active").order("created_at",{ascending:false}).limit(60);
+ if(activeCategory)q=q.eq("category",activeCategory);
+ if(searchTerm)q=q.or("title.ilike.%"+searchTerm.replace(/[,()]/g," ")+"%,description.ilike.%"+searchTerm.replace(/[,()]/g," ")+"%");
+ const {data,error}=await q;
+ if(error){list.innerHTML='<div class="empty">لم نتمكن من تحميل الإعلانات. شغّل إعداد قاعدة البيانات من ملف supabase/schema.sql ثم أعد المحاولة.</div>';console.error(error);return;}
+ if(!data?.length){list.innerHTML='<div class="empty">لا توجد إعلانات مطابقة حالياً. كن أول من يضيف إعلاناً!</div>';return;}
+ list.innerHTML=data.map(p=>{const img=p.listing_images?.[0]?.image_url;return '<article class="product"><img loading="lazy" src="'+safe(img||"https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=900&q=70")+'" alt="'+safe(p.title)+'" onerror="this.src=\'https://placehold.co/800x500/252525/d8b45d?text=WASM+MARKET\'"><div class="product-info"><h3>'+safe(p.title)+'</h3><div class="price">'+Number(p.price).toLocaleString("ar-SA")+' ر.س</div><div class="meta"><span>📍 '+safe(p.city)+'</span><span>'+safe(p.category)+'</span></div><p class="muted" style="font-size:13px;line-height:1.7">'+safe(p.description||"")+'</p></div></article>';}).join("");
 }
-function searchProducts(){
-const value=document.getElementById("searchInput").value.trim();
-if(!value){alert("اكتب اسم المنتج للبحث");return;}
-alert("سيتم تفعيل البحث عند ربط قاعدة البيانات.");
-}
-</script>
-</body>
-</html>
+$("loginBtn").addEventListener("click",async()=>{if(currentUser){if(confirm("هل تريد تسجيل الخروج؟")){await db.auth.signOut();await refreshUser();}return;}signupMode=false;renderAuthMode();showModal("authModal")});
+function renderAuthMode(){$("authTitle").textContent=signupMode?"إنشاء حساب جديد":"تسجيل الدخول";$("authSubmit").textContent=signupMode?"إنشاء الحساب":"دخول";$("toggleAuth").textContent=signupMode?"لديك حساب؟ تسجيل الدخول":"إنشاء حساب جديد";$("nameField").classList.toggle("hidden",!signupMode);$("authPassword").autocomplete=signupMode?"new-password":"current-password";setStatus("authStatus","");}
+$("toggleAuth").addEventListener("click",()=>{signupMode=!signupMode;renderAuthMode()});
+$("authForm").addEventListener("submit",async e=>{e.preventDefault();if(!db){setStatus("authStatus","الاتصال غير متاح.",true);return;}setStatus("authStatus","جارٍ التنفيذ...");const email=$("authEmail").value.trim(),password=$("authPassword").value;let result;
+if(signupMode)result=await db.auth.signUp({email,password,options:{data:{full_name:$("authName").value.trim()}}});else result=await db.auth.signInWithPassword({email,password});
+if(result.error){setStatus("authStatus",result.error.message,true);return;}if(signupMode&&!result.data.session){setStatus("authStatus","تم إنشاء الحساب. تحقق من بريدك الإلكتروني لتأكيده.");return;}await refreshUser();closeModals();});
+$("addBtn").addEventListener("click",()=>{if(!currentUser){signupMode=false;renderAuthMode();showModal("authModal");setStatus("authStatus","سجّل الدخول أولاً لإضافة إعلان.");return;}setStatus("adStatus","");showModal("adModal")});
+$("adForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentUser){setStatus("adStatus","يجب تسجيل الدخول أولاً.",true);return;}setStatus("adStatus","جارٍ نشر الإعلان...");
+const payload={user_id:currentUser.id,title:$("adTitle").value.trim(),category:$("adCategory").value,price:Number($("adPrice").value),city:$("adCity").value.trim(),description:$("adDescription").value.trim(),status:"active"};
+const {data,error}=await db.from("listings").insert(payload).select("id").single();if(error){setStatus("adStatus",error.message,true);return;}
+const image=$("adImage").value.trim();if(image){const {error:imageError}=await db.from("listing_images").insert({listing_id:data.id,image_url:image});if(imageError)console.error(imageError);}
+$("adForm").reset();closeModals();activeCategory="";searchTerm="";$("searchInput").value="";document.querySelectorAll(".category").forEach(c=>c.classList.remove("active"));await loadProducts();});
+$("searchBtn").addEventListener("click",()=>{searchTerm=$("searchInput").value.trim();loadProducts()});
+$("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter"){$("searchBtn").click()}});
+document.querySelectorAll(".category").forEach(c=>c.addEventListener("click",()=>{activeCategory=activeCategory===c.dataset.category?"":c.dataset.category;document.querySelectorAll(".category").forEach(x=>x.classList.toggle("active",x.dataset.category===activeCategory));loadProducts()}));
+$("clearFilter").addEventListener("click",()=>{activeCategory="";searchTerm="";$("searchInput").value="";document.querySelectorAll(".category").forEach(c=>c.classList.remove("active"));loadProducts()});
+(async()=>{if(!db){$("connectionState").textContent="تعذر تحميل مكتبة الاتصال.";return;}await refreshUser();$("connectionState").textContent="خدمة المتجر متصلة بـ Supabase";db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;updateAuthUI()});await loadProducts();})();
+</script></body></html>

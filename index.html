@@ -70,7 +70,9 @@ if(signupMode)result=await db.auth.signUp({email,password,options:{data:{full_na
 if(result.error){setStatus("authStatus",result.error.message,true);return;}if(signupMode&&!result.data.session){setStatus("authStatus","تم إنشاء الحساب. تحقق من بريدك الإلكتروني لتأكيده.");return;}await refreshUser();closeModals();});
 $("addBtn").addEventListener("click",()=>{if(!currentUser){signupMode=false;renderAuthMode();showModal("authModal");setStatus("authStatus","سجّل الدخول أولاً لإضافة إعلان.");return;}setStatus("adStatus","");showModal("adModal")});
 $("adForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentUser){setStatus("adStatus","يجب تسجيل الدخول أولاً.",true);return;}setStatus("adStatus","جارٍ نشر الإعلان...");
-const payload={user_id:currentUser.id,title:$("adTitle").value.trim(),category:$("adCategory").value,price:Number($("adPrice").value),city:$("adCity").value.trim(),description:$("adDescription").value.trim(),status:"active"};
+const {data:category,error:categoryError}=await db.from("categories").select("id").eq("name",$("adCategory").value).single();
+if(categoryError||!category){setStatus("adStatus","تعذر العثور على القسم المحدد. حدّث الأقسام وحاول مجدداً.",true);return;}
+const payload={seller_id:currentUser.id,category_id:category.id,title:$("adTitle").value.trim(),price:Number($("adPrice").value),city:$("adCity").value.trim(),description:$("adDescription").value.trim(),status:"pending"};
 const {data,error}=await db.from("listings").insert(payload).select("id").single();if(error){setStatus("adStatus",error.message,true);return;}
 const image=$("adImage").value.trim();if(image){const {error:imageError}=await db.from("listing_images").insert({listing_id:data.id,image_url:image});if(imageError)console.error(imageError);}
 setStatus("adStatus","تم إرسال إعلانك للمراجعة بنجاح. سيظهر بعد موافقة الإدارة.");
